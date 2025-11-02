@@ -36,6 +36,8 @@ const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onView, users, projec
   };
 
   const getProject = () => {
+    console.log("projects : ", projects);
+    
     return projects.find(project => project.id === task.project_id);
   };
 

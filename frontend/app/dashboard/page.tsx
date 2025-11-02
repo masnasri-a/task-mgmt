@@ -13,6 +13,8 @@ import api from '@/lib/api';
 export default function DashboardPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [users, setUsers] = useState([]);
+  const [projects, setProjects] = useState([]);
   const router = useRouter();
   const { user, logout } = useAuthStore();
   const { tasks, setTasks } = useTaskStore();
@@ -31,8 +33,23 @@ export default function DashboardPage() {
       try {
         const response = await api.get('/tasks');
         setTasks(response.data);
+        
+        // Also fetch users and projects for the TaskBoard
+        const [usersResponse, projectsResponse] = await Promise.all([
+          api.get('/users'),
+          api.get('/projects')
+        ]);
+        
+        setUsers(usersResponse.data);
+        console.log("projectsResponse.data : ", projectsResponse.data.data);
+        
+        setProjects(projectsResponse.data.data);
       } catch (error) {
-        console.error('Failed to fetch tasks:', error);
+        console.error('Failed to fetch data:', error);
+        // Set mock data if API fails
+        setTasks([]);
+        setUsers([]);
+        setProjects([]);
       } finally {
         setIsLoading(false);
       }
@@ -124,7 +141,12 @@ export default function DashboardPage() {
 
         {/* Task Board */}
         <main className="flex-1 overflow-hidden">
-          <TaskBoard tasks={tasks} searchQuery={searchQuery} />
+          <TaskBoard 
+            tasks={tasks} 
+            searchQuery={searchQuery} 
+            users={users}
+            projects={projects}
+          />
         </main>
       </div>
     </div>

@@ -14,7 +14,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -205,3 +204,11 @@ coverage.html
 
 # Go delve debugger
 __debug_bin
+
+frontend/.next/cache/*
+frontend/next/
+frontend/.next/*
+frontend/.cache/*
+frontend/out/*
+frontend/.env.local
+frontend/node_modules/
